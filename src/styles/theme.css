@@ -1,0 +1,226 @@
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --font-size: 16px;
+  --background: #040d1a;
+  /* Component-level tokens */
+  --nav-bg: rgba(4, 13, 26, 0.97);
+  --nav-border-color: rgba(0, 201, 167, 0.12);
+  --mobile-nav-bg: rgba(4, 13, 26, 0.99);
+  --card-bg: rgba(10, 20, 45, 0.7);
+  --card-border-color: rgba(0, 201, 167, 0.12);
+  --text-primary-color: #f0f4ff;
+  --text-muted-color: #7a92b8;
+  --text-body-color: #c8d8f0;
+  --row-border-color: rgba(255, 255, 255, 0.07);
+  --select-bg: rgba(255, 255, 255, 0.06);
+  --select-border-color: rgba(255, 255, 255, 0.1);
+  --select-color: #f0f4ff;
+  --btn-secondary-color: #7a92b8;
+  --btn-secondary-border-color: rgba(255, 255, 255, 0.1);
+  --foreground: #f0f4ff;
+  --card: rgba(10, 20, 45, 0.7);
+  --card-foreground: #f0f4ff;
+  --popover: #0a1428;
+  --popover-foreground: #f0f4ff;
+  --primary: #00c9a7;
+  --primary-foreground: #040d1a;
+  --secondary: #0a1e3d;
+  --secondary-foreground: #f0f4ff;
+  --muted: #0d1e3a;
+  --muted-foreground: #7a92b8;
+  --accent: #00c9a7;
+  --accent-foreground: #040d1a;
+  --destructive: #d4183d;
+  --destructive-foreground: #ffffff;
+  --border: rgba(0, 201, 167, 0.15);
+  --input: rgba(255,255,255,0.07);
+  --input-background: #0a1e3d;
+  --switch-background: #0d2a4a;
+  --font-weight-medium: 500;
+  --font-weight-normal: 400;
+  --ring: #00c9a7;
+  --chart-1: #00c9a7;
+  --chart-2: #3b82f6;
+  --chart-3: #f59e0b;
+  --chart-4: #8b5cf6;
+  --chart-5: #ef4444;
+  --radius: 0.875rem;
+  --sidebar: #0a1428;
+  --sidebar-foreground: #f0f4ff;
+  --sidebar-primary: #00c9a7;
+  --sidebar-primary-foreground: #040d1a;
+  --sidebar-accent: #0a1e3d;
+  --sidebar-accent-foreground: #f0f4ff;
+  --sidebar-border: rgba(0, 201, 167, 0.15);
+  --sidebar-ring: #00c9a7;
+}
+
+.dark {
+  --background: #040d1a;
+  --foreground: #f0f4ff;
+  --card: rgba(10, 20, 45, 0.7);
+  --card-foreground: #f0f4ff;
+  --popover: #0a1428;
+  --popover-foreground: #f0f4ff;
+  --primary: #00c9a7;
+  --primary-foreground: #040d1a;
+  --secondary: #0a1e3d;
+  --secondary-foreground: #f0f4ff;
+  --muted: #0d1e3a;
+  --muted-foreground: #7a92b8;
+  --accent: #00c9a7;
+  --accent-foreground: #040d1a;
+  --destructive: oklch(0.396 0.141 25.723);
+  --destructive-foreground: oklch(0.637 0.237 25.331);
+  --border: rgba(0, 201, 167, 0.15);
+  --input: rgba(255,255,255,0.07);
+  --ring: #00c9a7;
+  --font-weight-medium: 500;
+  --font-weight-normal: 400;
+  --chart-1: #00c9a7;
+  --chart-2: #3b82f6;
+  --chart-3: #f59e0b;
+  --chart-4: #8b5cf6;
+  --chart-5: #ef4444;
+  --sidebar: #0a1428;
+  --sidebar-foreground: #f0f4ff;
+  --sidebar-primary: #00c9a7;
+  --sidebar-primary-foreground: #040d1a;
+  --sidebar-accent: #0a1e3d;
+  --sidebar-accent-foreground: #f0f4ff;
+  --sidebar-border: rgba(0, 201, 167, 0.15);
+  --sidebar-ring: #00c9a7;
+}
+
+/* Light mode overrides */
+.light-mode {
+  --background: #eef4ff;
+  --foreground: #040d1a;
+  --nav-bg: rgba(230, 240, 255, 0.97);
+  --nav-border-color: rgba(0, 201, 167, 0.25);
+  --mobile-nav-bg: rgba(230, 240, 255, 0.99);
+  --card-bg: rgba(255, 255, 255, 0.88);
+  --card-border-color: rgba(0, 201, 167, 0.22);
+  --text-primary-color: #040d1a;
+  --text-muted-color: #4a6280;
+  --text-body-color: #1a2e4a;
+  --row-border-color: rgba(0, 0, 0, 0.07);
+  --select-bg: rgba(0, 0, 0, 0.05);
+  --select-border-color: rgba(0, 0, 0, 0.13);
+  --select-color: #040d1a;
+  --btn-secondary-color: #4a6280;
+  --btn-secondary-border-color: rgba(0, 0, 0, 0.13);
+  --muted-foreground: #4a6280;
+  --card: rgba(255, 255, 255, 0.88);
+  --card-foreground: #040d1a;
+  --secondary: #ddeaff;
+  --secondary-foreground: #040d1a;
+  --input: rgba(0, 0, 0, 0.05);
+  --input-background: #ddeaff;
+  --switch-background: #c5d8f8;
+  --border: rgba(0, 201, 167, 0.22);
+  --sidebar: #e0ecff;
+  --sidebar-foreground: #040d1a;
+  --sidebar-accent: #ccdcfa;
+  --sidebar-accent-foreground: #040d1a;
+  --sidebar-border: rgba(0, 201, 167, 0.22);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-input-background: var(--input-background);
+  --color-switch-background: var(--switch-background);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Tajawal', 'Inter', sans-serif;
+  }
+
+  html {
+    font-size: var(--font-size);
+  }
+
+  h1 {
+    font-size: var(--text-2xl);
+    font-weight: var(--font-weight-medium);
+    line-height: 1.5;
+  }
+
+  h2 {
+    font-size: var(--text-xl);
+    font-weight: var(--font-weight-medium);
+    line-height: 1.5;
+  }
+
+  h3 {
+    font-size: var(--text-lg);
+    font-weight: var(--font-weight-medium);
+    line-height: 1.5;
+  }
+
+  h4 {
+    font-size: var(--text-base);
+    font-weight: var(--font-weight-medium);
+    line-height: 1.5;
+  }
+
+  label {
+    font-size: var(--text-base);
+    font-weight: var(--font-weight-medium);
+    line-height: 1.5;
+  }
+
+  button {
+    font-size: var(--text-base);
+    font-weight: var(--font-weight-medium);
+    line-height: 1.5;
+  }
+
+  input {
+    font-size: var(--text-base);
+    font-weight: var(--font-weight-normal);
+    line-height: 1.5;
+  }
+}
