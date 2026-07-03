@@ -1,11 +1,27 @@
+# Marsa
 
-  # مرسى
+Marsa is an AI-powered financial insights MVP designed to help SMEs analyze their financial data and support better decision-making.
 
-  This is a code bundle for مرسى. The original project is available at https://www.figma.com/design/mW4vbbirU2vW8YchGMsCM2/%D9%85%D8%B1%D8%B3%D9%89.
+## Features
 
-  ## Running the code
+- Upload financial CSV files
+- Financial KPI calculation
+- Liquidity risk assessment
+- AI-powered financial insights
+- Decision explanation
+- Smart recommendations
+- Financial report generation
 
-  Run `npm i` to install the dependencies.
+## Tech Stack
 
-  Run `npm run dev` to start the development server.
-  
+- React
+- TypeScript
+- Vite
+- Tailwind CSS
+- shadcn/ui
+
+## Run locally
+
+```bash
+npm install
+npm run dev
