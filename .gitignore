@@ -3,3 +3,6 @@ dist/
 .codex/
 .agents/
 guidelines/
+.env
+.env.*
+!.env.example

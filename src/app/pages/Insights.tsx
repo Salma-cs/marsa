@@ -1,8 +1,9 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "react-router";
 import DashboardLayout from "../components/DashboardLayout";
 import MarsaChat from "../components/MarsaChat";
 import { AlertTriangle, TrendingDown, Clock, DollarSign, Brain, Sparkles, MessageCircle } from "lucide-react";
+import { aiService } from "../services/ai.service";
 import { analysisSessionService } from "../services/analysis-session.service";
 
 const insights = [
@@ -61,6 +62,7 @@ function withArabicArticle(category?: string) {
 
 export default function Insights() {
   const [chatOpen, setChatOpen] = useState(false);
+  const [aiMarsaSummary, setAiMarsaSummary] = useState<string | null>(null);
   const uploadedAnalysis = analysisSessionService.getActiveAnalysisResult();
   const activeInsights = uploadedAnalysis ? uploadedAnalysis.insights.map((ins, index) => {
     const isCritical = ins.severity === "critical";
@@ -83,6 +85,25 @@ export default function Insights() {
   const topCategory = uploadedAnalysis?.expenseCategories[0];
   const topCategoryLabel = withArabicArticle(topCategory?.category);
   const worstMonth = uploadedAnalysis?.monthlySummary.reduce((worst, month) => (month.net < worst.net ? month : worst), uploadedAnalysis.monthlySummary[0]);
+
+  useEffect(() => {
+    let isActive = true;
+    setAiMarsaSummary(null);
+
+    if (!uploadedAnalysis) {
+      return () => {
+        isActive = false;
+      };
+    }
+
+    void aiService.generateMarsaSummary(uploadedAnalysis).then((summary) => {
+      if (isActive && summary) setAiMarsaSummary(summary);
+    });
+
+    return () => {
+      isActive = false;
+    };
+  }, [uploadedAnalysis?.id]);
 
   return (
     <DashboardLayout>
@@ -108,8 +129,11 @@ export default function Insights() {
             <div className="flex items-center gap-2 mb-1">
               <h3 className="font-bold text-white">ملخّص مرسى</h3>
             </div>
+            {uploadedAnalysis && aiMarsaSummary && (
+              <p className="text-xs mb-1" style={{ color: "#7a92b8" }}>تم توليد هذا الملخص بواسطة Gemini</p>
+            )}
             <p className="text-sm" style={{ color: "#7a92b8" }}>
-              {uploadedAnalysis ? <>الوضع المالي: <span className="text-amber-300 font-medium">مؤشر {uploadedAnalysis.dashboard.liquidityScore}/100</span> — صافي <span className="font-bold text-white">{uploadedAnalysis.dashboard.netCashFlow?.toLocaleString("en-US")} ر.س</span> — {uploadedAnalysis.recommendations.length} توصيات جاهزة</> : <>الوضع المالي: <span className="text-amber-300 font-medium">متوسط مع علامات تحذير</span> — فجوة <span className="font-bold text-white">38,200 ر.س</span> — 3 توصيات جاهزة</>}
+              {uploadedAnalysis ? aiMarsaSummary ?? <>الوضع المالي: <span className="text-amber-300 font-medium">مؤشر {uploadedAnalysis.dashboard.liquidityScore}/100</span> — صافي <span className="font-bold text-white">{uploadedAnalysis.dashboard.netCashFlow?.toLocaleString("en-US")} ر.س</span> — {uploadedAnalysis.recommendations.length} توصيات جاهزة</> : <>الوضع المالي: <span className="text-amber-300 font-medium">متوسط مع علامات تحذير</span> — فجوة <span className="font-bold text-white">38,200 ر.س</span> — 3 توصيات جاهزة</>}
             </p>
           </div>
           <div className="flex gap-3 shrink-0">
