@@ -3,10 +3,10 @@ import { existsSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 
 const PORT = Number(process.env.PORT ?? 8787);
-const REQUEST_TIMEOUT_MS = 8000;
+const REQUEST_TIMEOUT_MS = 20_000;
 const MAX_BODY_BYTES = 12_000;
-const DEFAULT_MODEL = "gemini-2.5-flash-lite";
-const GEMINI_API_URL = "https://generativelanguage.googleapis.com/v1beta/interactions";
+const DEFAULT_MODEL = "gemini-3.1-flash-lite";
+const GEMINI_API_BASE_URL = "https://generativelanguage.googleapis.com/v1beta/models";
 
 function loadDotEnv() {
   const envPath = resolve(process.cwd(), ".env");
@@ -73,7 +73,7 @@ function isValidArabicSummary(summary) {
 function buildPrompt(summary) {
   return `أنت محلل مالي عربي محترف في مرسى. اشرح نتائج مالية محسوبة مسبقاً فقط. لا تحسب أرقاماً جديدة، لا تخترع أرقاماً، لا تذكر أهلية ائتمانية، ولا تضمن أي نتيجة مالية.
 
-اكتب ملخصاً عربياً مهنياً موجزاً من 60 إلى 100 كلمة باستخدام القيم المزودة فقط. يجب أن يلخص وضع السيولة الحالي، ويفرق بين التدفق النقدي الفعلي وضغط السيولة القادم، ويحدد أهم خطر وأهم إجراء تالٍ.
+اكتب ملخصاً عربياً مهنياً موجزاً من 60 إلى 100 كلمة باستخدام القيم المزودة فقط. يجب أن يلخص وضع السيولة الحالي، ويفرق بين التدفق النقدي الفعلي وضغط السيولة القادم، ويحدد أهم خطر وأهم إجراء تال.
 
 القيم:
 - مؤشر السيولة: ${summary.liquidityScore}/100
@@ -128,18 +128,22 @@ function extractGeminiText(payload) {
 
 async function requestGeminiSummary(financialSummary, signal) {
   const model = process.env.GEMINI_MODEL || DEFAULT_MODEL;
-  const response = await fetch(GEMINI_API_URL, {
+  const response = await fetch(`${GEMINI_API_BASE_URL}/${encodeURIComponent(model)}:generateContent`, {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
       "x-goog-api-key": process.env.GEMINI_API_KEY,
     },
     body: JSON.stringify({
-      model,
-      input: buildPrompt(financialSummary),
-      generation_config: {
+      contents: [
+        {
+          role: "user",
+          parts: [{ text: buildPrompt(financialSummary) }],
+        },
+      ],
+      generationConfig: {
         temperature: 0.2,
-        max_output_tokens: 220,
+        maxOutputTokens: 220,
       },
     }),
     signal,

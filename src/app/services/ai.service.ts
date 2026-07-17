@@ -1,6 +1,6 @@
 import type { FinancialAnalysisResult } from "../types/analysis";
 
-const AI_SUMMARY_TIMEOUT_MS = 7000;
+const AI_SUMMARY_TIMEOUT_MS = 22_000;
 
 interface SanitizedFinancialSummary {
   liquidityScore: number;
